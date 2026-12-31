@@ -384,6 +384,12 @@
         <div class="col-md-6">
           <div class="card-soft p-3 border-start border-4 border-warning h-100">
             <div class="fw-bold small">${escapeHtml(a.title)}</div>
+            <div class="text-muted small my-1">${escapeHtml(a.content || '')}</div>
+            <small class="text-secondary"><i class="bi bi-calendar me-1"></i>${escapeHtml((a.publish_date || '').slice(0,10))}</small>
+          </div>
+        </div>`).join('');
+    }
+
     const isConfigured = Boolean(
       SUPABASE_URL &&
       !SUPABASE_URL.includes('YOUR_PROJECT_ID') &&
