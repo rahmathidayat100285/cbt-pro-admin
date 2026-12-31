@@ -1,503 +1,797 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>School Portal CMS v1.0 Fix — Supabase + GitHub Pages</title>
-  <!-- Google Fonts: Plus Jakarta Sans -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <!-- Bootstrap 5 CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-  <!-- Bootstrap Icons -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
-  <style>
-    :root {
-      --primary: #1d4ed8;
-      --accent: #38bdf8;
-      --dark: #0f172a;
-      --bg-soft: #f8fafc;
-      --border: #e2e8f0;
-    }
-    body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-soft);
-      color: #1e293b;
-      overflow-x: hidden;
-    }
-    .topbar {
-      background: var(--dark);
-      color: #e2e8f0;
-      font-size: 0.8rem;
-      padding: 6px 0;
-    }
-    .topbar a { color: #cbd5e1; text-decoration: none; }
-    .topbar a:hover { color: var(--accent); }
-    .site-header {
-      background: #fff;
-      border-bottom: 1px solid var(--border);
-    }
-    .school-logo {
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 1.2rem;
-      flex-shrink: 0;
-    }
-    .main-navbar {
-      background: var(--primary);
-    }
-    .main-navbar .navbar-nav {
-      flex-wrap: nowrap;
-      white-space: nowrap;
-    }
-    .main-navbar .nav-link {
-      color: rgba(255,255,255,0.92) !important;
-      font-size: 0.88rem;
-      font-weight: 500;
-      padding: 0.65rem 0.85rem !important;
-      border-radius: 8px;
-    }
-    .main-navbar .nav-link:hover, .main-navbar .nav-link.active {
-      background: rgba(255,255,255,0.16);
-      color: #fff !important;
-    }
-    .hero-banner {
-      background: linear-gradient(135deg, rgba(15,23,42,0.88), rgba(29,78,216,0.82)),
-                  url('https://placehold.co/1600x700/0f172a/1d4ed8?text=School+Portal') center/cover no-repeat;
-      color: #fff;
-      border-radius: 18px;
-      padding: 3.5rem 2rem;
-    }
-    .card-soft {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      box-shadow: 0 2px 10px rgba(15,23,42,0.03);
-    }
-    .offcanvas-mobile {
-      z-index: 1055 !important;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      overscroll-behavior: contain;
-    }
-    img { max-width: 100%; height: auto; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Portal CMS v1.0 Fix</title>
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <style>
+        :root {
+            --sp-primary: #1d4ed8;
+            --sp-primary-dark: #1e40af;
+            --sp-accent: #38bdf8;
+            --sp-dark: #0f172a;
+            --sp-surface: #ffffff;
+            --sp-bg: #f8fafc;
+            --sp-border: #e2e8f0;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            background-color: var(--sp-bg);
+            color: var(--sp-dark);
+            overflow-x: hidden;
+        }
+        /* Topbar & Header 2 Baris Desktop */
+        .sp-topbar {
+            background-color: var(--sp-dark);
+            color: #e2e8f0;
+            font-size: 0.82rem;
+        }
+        .sp-topbar a { color: #e2e8f0; text-decoration: none; }
+        .sp-topbar a:hover { color: var(--sp-accent); }
+        .sp-header-main {
+            background: var(--sp-surface);
+            border-bottom: 1px solid var(--sp-border);
+        }
+        .sp-navbar-row {
+            background: var(--sp-primary);
+            box-shadow: 0 2px 8px rgba(15,23,42,0.08);
+        }
+        .sp-nav-desktop {
+            display: flex;
+            flex-wrap: nowrap;
+            white-space: nowrap;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        .sp-nav-desktop .nav-link {
+            color: rgba(255,255,255,0.92);
+            font-weight: 500;
+            font-size: 0.9rem;
+            padding: 0.65rem 0.85rem;
+            border-radius: 0.5rem;
+            transition: background 0.2s;
+        }
+        .sp-nav-desktop .nav-link:hover,
+        .sp-nav-desktop .nav-link.active {
+            background: rgba(255,255,255,0.16);
+            color: #fff;
+        }
+        /* Offcanvas Mobile Drawer */
+        .offcanvas.sp-offcanvas {
+            z-index: 1055;
+            max-width: 85vw;
+        }
+        .sp-offcanvas .offcanvas-body {
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior: contain;
+        }
+        /* Hero & Cards */
+        .sp-hero {
+            background: linear-gradient(135deg, var(--sp-dark) 0%, var(--sp-primary) 100%);
+            color: #fff;
+            border-radius: 1.25rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .sp-hero::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(56,189,248,0.28) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .sp-card {
+            background: var(--sp-surface);
+            border: 1px solid var(--sp-border);
+            border-radius: 1rem;
+            box-shadow: 0 4px 16px rgba(15,23,42,0.04);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .sp-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(15,23,42,0.08);
+        }
+        .sp-kpi-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+        }
+        /* Admin SaaS Layout */
+        .sp-admin-wrapper {
+            display: flex;
+            min-height: calc(100vh - 60px);
+        }
+        .sp-sidebar {
+            width: 260px;
+            background: var(--sp-dark);
+            color: #cbd5e1;
+            flex-shrink: 0;
+            transition: all 0.25s;
+        }
+        .sp-sidebar .nav-link {
+            color: #cbd5e1;
+            font-size: 0.875rem;
+            padding: 0.55rem 0.9rem;
+            border-radius: 0.5rem;
+            margin-bottom: 0.15rem;
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            cursor: pointer;
+        }
+        .sp-sidebar .nav-link:hover { background: rgba(255,255,255,0.08); color: #fff; }
+        .sp-sidebar .nav-link.active { background: var(--sp-primary); color: #fff; font-weight: 600; }
+        .sp-admin-content {
+            flex: 1;
+            min-width: 0;
+            background: var(--sp-bg);
+        }
+        .table-responsive { overflow-x: auto; }
+        article img, .sp-content img { max-width: 100%; height: auto; border-radius: 0.75rem; }
+        .sp-logo-badge {
+            width: 48px;
+            height: 48px;
+            border-radius: 0.75rem;
+            background: var(--sp-primary);
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+        /* Toast Notification */
+        .sp-toast-container {
+            position: fixed;
+            bottom: 1.25rem;
+            right: 1.25rem;
+            z-index: 1090;
+        }
+        @media (max-width: 991.98px) {
+            .sp-admin-wrapper { flex-direction: column; }
+            .sp-sidebar { width: 100%; }
+        }
+        @media print {
+            .no-print, .sp-topbar, .sp-header-main, .sp-navbar-row, footer, .sp-sidebar { display: none !important; }
+            body { background: #fff !important; }
+            .sp-card { box-shadow: none !important; border: 1px solid #ccc !important; }
+        }
+    </style>
 </head>
 <body>
 
-  <!-- Topbar Info -->
-  <div class="topbar d-none d-md-block">
-    <div class="container d-flex justify-content-between align-items-center">
-      <div class="d-flex gap-3">
-        <span><i class="bi bi-hash text-info me-1"></i>NPSN: <strong id="topNpsn">20219876</strong></span>
-        <span><i class="bi bi-award text-warning me-1"></i>Akreditasi: <strong id="topAcc">A</strong></span>
-        <span id="topEmail"><i class="bi bi-envelope me-1"></i>info@sekolahunggulan.sch.id</span>
-        <span id="topPhone"><i class="bi bi-telephone me-1"></i>(022) 7654321</span>
-      </div>
-      <div class="d-flex align-items-center gap-3">
-        <span id="dbStatusBadge" class="badge bg-secondary">Menghubungkan Supabase...</span>
-        <a href="#" data-bs-toggle="modal" data-bs-target="#configModal"><i class="bi bi-gear me-1"></i>Koneksi Supabase</a>
-        <a href="#" data-bs-toggle="modal" data-bs-target="#loginModal"><i class="bi bi-shield-lock me-1"></i>Login Admin</a>
-      </div>
+    <!-- Toast Container -->
+    <div id="toastContainer" class="sp-toast-container"></div>
+
+    <!-- APP ROOT -->
+    <div id="appRoot"></div>
+
+    <!-- Mobile Offcanvas Drawer -->
+    <div class="offcanvas offcanvas-end sp-offcanvas" tabindex="-1" id="mobileMenuDrawer" aria-labelledby="mobileMenuLabel">
+        <div class="offcanvas-header border-bottom">
+            <h5 class="offcanvas-title fw-bold" id="mobileMenuLabel">Menu Navigasi</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Tutup"></button>
+        </div>
+        <div class="offcanvas-body" id="mobileMenuBody"></div>
     </div>
-  </div>
 
-  <!-- Header 2 Baris Anti-Tumpuk -->
-  <header class="site-header sticky-top" style="z-index:1030;">
-    <div class="container py-2 py-md-3">
-      <div class="d-flex align-items-center justify-content-between gap-2">
-        <a href="#beranda" class="d-flex align-items-center gap-2 text-decoration-none text-dark min-w-0">
-          <div class="school-logo" id="schoolLogo">S</div>
-          <div class="min-w-0">
-            <div class="fw-bold fs-6 text-truncate" id="schoolName">SMAN 1 Nusantara</div>
-            <div class="text-muted small text-truncate" id="schoolTagline">Sekolah Penggerak • Unggul & Berkarakter</div>
-          </div>
-        </a>
-        <div class="d-none d-lg-flex align-items-center gap-2">
-          <a href="#ppdb" class="btn btn-warning btn-sm fw-semibold rounded-pill px-3">
-            <i class="bi bi-pencil-square me-1"></i>PPDB Online
-          </a>
-          <button class="btn btn-primary btn-sm fw-semibold rounded-pill px-3" data-bs-toggle="modal" data-bs-target="#loginModal">
-            <i class="bi bi-box-arrow-in-right me-1"></i>Login
-          </button>
-        </div>
-        <button class="btn btn-outline-primary d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileDrawer">
-          <i class="bi bi-list fs-5"></i>
-        </button>
-      </div>
-    </div>
-    <nav class="main-navbar d-none d-lg-block">
-      <div class="container">
-        <ul class="navbar-nav flex-row align-items-center" id="desktopMenu"></ul>
-      </div>
-    </nav>
-  </header>
-
-  <!-- Mobile Offcanvas Drawer -->
-  <div class="offcanvas offcanvas-end offcanvas-mobile" tabindex="-1" id="mobileDrawer">
-    <div class="offcanvas-header bg-primary text-white">
-      <h6 class="offcanvas-title fw-bold mb-0">Menu Navigasi</h6>
-      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
-    </div>
-    <div class="offcanvas-body d-flex flex-column gap-2" id="mobileMenu"></div>
-  </div>
-
-  <!-- Main Content -->
-  <main class="container py-4">
-    <!-- Hero -->
-    <section id="beranda" class="hero-banner mb-4 shadow">
-      <span class="badge bg-info text-dark mb-3 px-3 py-2 rounded-pill" id="heroBadge">SMA • Akreditasi A</span>
-      <h1 class="display-5 fw-bold mb-2" id="heroTitle">SMAN 1 Nusantara</h1>
-      <p class="lead opacity-90 mb-4" id="heroSubtitle">Sekolah Penggerak • Unggul & Berkarakter</p>
-      <div class="d-flex flex-wrap gap-2">
-        <a href="#ppdb" class="btn btn-warning btn-lg fw-semibold rounded-pill px-4">Daftar PPDB Online</a>
-        <a href="#berita" class="btn btn-outline-light btn-lg rounded-pill px-4">Berita Terbaru</a>
-      </div>
-    </section>
-
-    <!-- Berita Terbaru -->
-    <section id="berita" class="mb-5">
-      <div class="d-flex justify-content-between align-items-center mb-3">
-        <h4 class="fw-bold mb-0"><i class="bi bi-newspaper text-primary me-2"></i>Berita Sekolah</h4>
-      </div>
-      <div class="row g-3" id="newsList">
-        <div class="col-12 text-muted small">Memuat berita dari Supabase...</div>
-      </div>
-    </section>
-
-    <!-- Pengumuman -->
-    <section id="pengumuman" class="mb-5">
-      <h4 class="fw-bold mb-3"><i class="bi bi-megaphone text-warning me-2"></i>Pengumuman</h4>
-      <div class="row g-3" id="announcementList">
-        <div class="col-12 text-muted small">Memuat pengumuman...</div>
-      </div>
-    </section>
-
-    <!-- Formulir PPDB Online -->
-    <section id="ppdb" class="card-soft p-4 mb-5">
-      <h4 class="fw-bold text-primary mb-2"><i class="bi bi-pencil-square me-2"></i>Formulir PPDB Online</h4>
-      <p class="small text-muted mb-3">Data pendaftar akan langsung tersimpan ke tabel <code>ppdb_applicants</code> di Supabase.</p>
-      <div id="ppdbAlert"></div>
-      <form id="ppdbForm" class="row g-3">
-        <div class="col-md-6">
-          <label class="form-label small fw-semibold">Nama Lengkap</label>
-          <input type="text" id="ppdbName" class="form-control" required />
-        </div>
-        <div class="col-md-6">
-          <label class="form-label small fw-semibold">NISN</label>
-          <input type="text" id="ppdbNisn" class="form-control" required />
-        </div>
-        <div class="col-md-4">
-          <label class="form-label small fw-semibold">Jenis Kelamin</label>
-          <select id="ppdbGender" class="form-select">
-            <option>Laki-laki</option>
-            <option>Perempuan</option>
-          </select>
-        </div>
-        <div class="col-md-4">
-          <label class="form-label small fw-semibold">Jalur Pendaftaran</label>
-          <select id="ppdbTrack" class="form-select">
-            <option>Zonasi</option>
-            <option>Prestasi</option>
-            <option>Afirmasi</option>
-            <option>Perpindahan Tugas</option>
-          </select>
-        </div>
-        <div class="col-md-4">
-          <label class="form-label small fw-semibold">No. HP / WhatsApp</label>
-          <input type="text" id="ppdbPhone" class="form-control" required />
-        </div>
-        <div class="col-12">
-          <label class="form-label small fw-semibold">Asal Sekolah</label>
-          <input type="text" id="ppdbOrigin" class="form-control" required />
-        </div>
-        <div class="col-12">
-          <button type="submit" class="btn btn-primary fw-semibold rounded-pill px-4" id="btnSubmitPpdb">
-            <i class="bi bi-send me-1"></i>Kirim Pendaftaran PPDB
-          </button>
-        </div>
-      </form>
-    </section>
-  </main>
-
-  <!-- Footer -->
-  <footer class="bg-dark text-light py-4 mt-5">
-    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 small text-secondary">
-      <div>&copy; 2026 <span id="footerName">SMAN 1 Nusantara</span> — School Portal CMS v1.0 Fix</div>
-      <div>Mode: <strong>Supabase + GitHub Pages</strong></div>
-    </div>
-  </footer>
-
-  <!-- Login Modal (Supabase Auth) -->
-  <div class="modal fade" id="loginModal" tabindex="-1">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content border-0 shadow rounded-4">
-        <div class="modal-header bg-primary text-white rounded-top-4">
-          <h5 class="modal-title fw-bold">Login Admin (Supabase Auth)</h5>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-        </div>
-        <div class="modal-body p-4">
-          <div id="loginAlert"></div>
-          <form id="loginForm">
-            <div class="mb-3">
-              <label class="form-label small fw-semibold">Email</label>
-              <input type="email" id="loginEmail" class="form-control" required />
+    <!-- Generic Modal -->
+    <div class="modal fade" id="appModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+                <div class="modal-header border-bottom">
+                    <h5 class="modal-title fw-bold" id="appModalTitle">Judul</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                </div>
+                <div class="modal-body" id="appModalBody"></div>
             </div>
-            <div class="mb-3">
-              <label class="form-label small fw-semibold">Password</label>
-              <input type="password" id="loginPassword" class="form-control" required />
-            </div>
-            <button type="submit" class="btn btn-primary w-100 fw-semibold rounded-pill">Masuk</button>
-          </form>
         </div>
-      </div>
     </div>
-  </div>
 
-  <!-- Modal Pengaturan Koneksi Supabase (Bisa langsung diisi tanpa edit kode) -->
-  <div class="modal fade" id="configModal" tabindex="-1">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content border-0 shadow rounded-4">
-        <div class="modal-header bg-dark text-white rounded-top-4">
-          <h5 class="modal-title fw-bold"><i class="bi bi-database-gear me-2"></i>Koneksi Supabase</h5>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-        </div>
-        <div class="modal-body p-4">
-          <p class="small text-muted">Ambil dari Dashboard Supabase → <strong>Project Settings → API</strong>. Disimpan di browser Anda (atau isi langsung di <code>js/config.js</code> untuk produksi).</p>
-          <form id="configForm">
-            <div class="mb-3">
-              <label class="form-label small fw-semibold">SUPABASE_URL</label>
-              <input type="url" id="cfgUrl" class="form-control" placeholder="https://xxxxxxxx.supabase.co" required />
-            </div>
-            <div class="mb-3">
-              <label class="form-label small fw-semibold">SUPABASE_ANON_KEY</label>
-              <textarea id="cfgKey" class="form-control" rows="3" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..." required></textarea>
-            </div>
-            <div class="d-flex gap-2">
-              <button type="submit" class="btn btn-primary fw-semibold flex-grow-1 rounded-pill">Simpan & Hubungkan</button>
-              <button type="button" id="btnResetCfg" class="btn btn-outline-danger rounded-pill">Reset</button>
-            </div>
-          </form>
-        </div>
-      </div>
-    </div>
-  </div>
+    <!-- Bootstrap 5 Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-  <!-- Bootstrap 5 JS -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+    /**
+     * SCHOOL PORTAL CMS v1.0 FIX - SINGLE-FILE CANVAS EDITION
+     * Persistence: localStorage
+     * Security: Escape HTML helper, RBAC 5 Roles, Simulasi Login
+     */
+    const STORAGE_KEY = 'school_portal_cms_v1_data';
+    let currentView = 'public'; // 'public' | 'admin'
+    let currentPage = 'beranda';
+    let currentAdminTab = 'dashboard';
+    let currentUser = null; // null or { name, email, role }
+    let chartInstances = {};
 
-  <!-- App Logic (ES Module terhubung ke js/config.js & Supabase v2) -->
-  <script type="module">
-    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-
-    // Prioritas konfigurasi: 1) localStorage (via modal UI), 2) ./js/config.js, 3) placeholder
-    let SUPABASE_URL = localStorage.getItem('spc_supabase_url') || 'https://YOUR_PROJECT_ID.supabase.co';
-    let SUPABASE_ANON_KEY = localStorage.getItem('spc_supabase_anon_key') || 'YOUR_SUPABASE_ANON_KEY';
-    try {
-      if (!localStorage.getItem('spc_supabase_url') && (window.location.protocol === 'http:' || window.location.protocol === 'https:')) {
-        const cfg = await import('./js/config.js');
-        SUPABASE_URL = cfg.SUPABASE_URL || SUPABASE_URL;
-        SUPABASE_ANON_KEY = cfg.SUPABASE_ANON_KEY || SUPABASE_ANON_KEY;
-      }
-    } catch (e) {
-      // Abaikan jika js/config.js tidak ditemukan; gunakan mode fallback demo
-    }
-
-    // Isi nilai awal pada modal koneksi
-    const cfgUrlInput = document.getElementById('cfgUrl');
-    const cfgKeyInput = document.getElementById('cfgKey');
-    if (SUPABASE_URL && !SUPABASE_URL.includes('YOUR_PROJECT_ID')) cfgUrlInput.value = SUPABASE_URL;
-    if (SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.includes('YOUR_SUPABASE_ANON_KEY')) cfgKeyInput.value = SUPABASE_ANON_KEY;
-
-    document.getElementById('configForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      localStorage.setItem('spc_supabase_url', cfgUrlInput.value.trim());
-      localStorage.setItem('spc_supabase_anon_key', cfgKeyInput.value.trim());
-      window.location.reload();
-    });
-
-    document.getElementById('btnResetCfg').addEventListener('click', () => {
-      localStorage.removeItem('spc_supabase_url');
-      localStorage.removeItem('spc_supabase_anon_key');
-      window.location.reload();
-    });
-
-    const MENUS = [
-      { label: 'Beranda', href: '#beranda' },
-      { label: 'Profil', href: '#beranda' },
-      { label: 'Berita', href: '#berita' },
-      { label: 'Pengumuman', href: '#pengumuman' },
-      { label: 'PPDB Online', href: '#ppdb' },
-      { label: 'Galeri', href: '#berita' },
-      { label: 'Prestasi', href: '#berita' },
-      { label: 'Dokumen', href: '#pengumuman' },
-      { label: 'Kontak', href: '#ppdb' }
+    const ROLES = [
+        'Super Admin',
+        'Admin Sekolah',
+        'Editor',
+        'Operator',
+        'Panitia PPDB'
     ];
 
-    function renderMenus() {
-      const desktop = document.getElementById('desktopMenu');
-      const mobile = document.getElementById('mobileMenu');
-      const max = 8;
-      let html = MENUS.slice(0, max).map(m => `<li class="nav-item"><a class="nav-link" href="${m.href}">${m.label}</a></li>`).join('');
-      if (MENUS.length > max) {
-        html += `<li class="nav-item dropdown ms-auto"><a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Lainnya</a>
-          <ul class="dropdown-menu dropdown-menu-end">${MENUS.slice(max).map(m => `<li><a class="dropdown-item" href="${m.href}">${m.label}</a></li>`).join('')}</ul></li>`;
-      }
-      desktop.innerHTML = html;
-      mobile.innerHTML = MENUS.map(m => `<a class="btn btn-light text-start border-0" href="${m.href}" data-bs-dismiss="offcanvas">${m.label}</a>`).join('');
-    }
-
-    function escapeHtml(str) {
-      return String(str ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
-    }
-
-    const FALLBACK_NEWS = [
-      { title: 'Tim Olimpiade Sains Raih Medali Emas Provinsi', summary: 'Prestasi membanggakan diraih siswa dalam ajang OSN tingkat provinsi.', published_at: '2026-12-20' },
-      { title: 'PPDB Online Tahun Ajaran 2027/2028 Resmi Dibuka', summary: 'Calon peserta didik dapat mendaftar langsung melalui formulir di bawah.', published_at: '2026-12-10' }
+    const PPDB_STATUSES = [
+        'Menunggu verifikasi',
+        'Perlu perbaikan dokumen',
+        'Terverifikasi',
+        'Lulus seleksi',
+        'Tidak lulus',
+        'Daftar ulang'
     ];
 
-    const FALLBACK_ANNOUNCEMENTS = [
-      { title: 'Jadwal Penilaian Akhir Semester', content: 'PAS dilaksanakan mulai awal Desember secara berbasis komputer (CBT).', publish_date: '2026-12-18' }
-    ];
-
-    function renderNews(items) {
-      document.getElementById('newsList').innerHTML = items.map(n => `
-        <div class="col-md-6">
-          <div class="card-soft p-3 h-100">
-            <h6 class="fw-bold">${escapeHtml(n.title)}</h6>
-            <p class="small text-secondary mb-2">${escapeHtml(n.summary || '')}</p>
-            <small class="text-muted"><i class="bi bi-calendar3 me-1"></i>${escapeHtml((n.published_at || '').slice(0,10))}</small>
-          </div>
-        </div>`).join('');
+    // Seed Data Realistis
+    function getDefaultData() {
+        return {
+            identity: {
+                name: 'SMAN 1 Nusantara',
+                level: 'SMA',
+                npsn: '20219876',
+                accreditation: 'A (Unggul)',
+                email: 'info@sman1nusantara.sch.id',
+                phone: '(0262) 555-0192',
+                address: 'Jl. Pendidikan No. 45, Garut, Jawa Barat',
+                themePrimary: '#1d4ed8',
+                themeAccent: '#38bdf8',
+                principalName: 'Drs. H. Ahmad Fauzi, M.Pd.',
+                greeting: 'Selamat datang di portal resmi SMAN 1 Nusantara. Kami berkomitmen mencetak generasi unggul, berkarakter, dan siap menghadapi tantangan global melalui inovasi pembelajaran berbasis teknologi.',
+                vision: 'Terwujudnya peserta didik yang beriman, bertakwa, unggul dalam prestasi, berwawasan lingkungan, dan berdaya saing global.',
+                mission: '1. Menyelenggarakan pembelajaran aktif dan berbasis digital.\n2. Mengembangkan bakat dan minat siswa melalui ekstrakurikuler.\n3. Membudayakan karakter disiplin dan peduli lingkungan.',
+                history: 'Didirikan pada tahun 1985, SMAN 1 Nusantara telah meluluskan lebih dari 15.000 alumni yang berkiprah di berbagai bidang strategis tingkat nasional maupun internasional.',
+                seoDesc: 'Portal resmi SMAN 1 Nusantara - Informasi sekolah, berita, akademik, galeri, dan PPDB Online.',
+                mapEmbed: 'https://maps.google.com/?q=Garut+Jawa+Barat'
+            },
+            menus: [
+                { id: 1, title: 'Beranda', slug: 'beranda', order: 1 },
+                { id: 2, title: 'Profil', slug: 'profil', order: 2 },
+                { id: 3, title: 'Guru & Tendik', slug: 'guru', order: 3 },
+                { id: 4, title: 'Siswa & Rombel', slug: 'siswa', order: 4 },
+                { id: 5, title: 'Akademik', slug: 'akademik', order: 5 },
+                { id: 6, title: 'Berita', slug: 'berita', order: 6 },
+                { id: 7, title: 'Pengumuman', slug: 'pengumuman', order: 7 },
+                { id: 8, title: 'Galeri', slug: 'galeri', order: 8 },
+                { id: 9, title: 'Prestasi', slug: 'prestasi', order: 9 },
+                { id: 10, title: 'Ekstrakurikuler', slug: 'ekskul', order: 10 },
+                { id: 11, title: 'Download', slug: 'download', order: 11 },
+                { id: 12, title: 'Kontak', slug: 'kontak', order: 12 }
+            ],
+            news: [
+                {
+                    id: 1,
+                    title: 'Siswa SMAN 1 Nusantara Raih Medali Emas OSN Fisika 2026',
+                    category: 'Prestasi',
+                    date: '2026-12-20',
+                    status: 'Published',
+                    excerpt: 'Kebanggaan kembali diraih oleh tim olimpiade sekolah pada ajang tingkat nasional.',
+                    content: 'Tim Olimpiade Sains Nasional (OSN) SMAN 1 Nusantara berhasil membawa pulang medali emas bidang Fisika tahun 2026. Kepala sekolah menyampaikan apresiasi setinggi-tingginya kepada siswa dan guru pembimbing.',
+                    image: 'https://placehold.co/800x420/1d4ed8/ffffff?text=Juara+OSN+2026'
+                },
+                {
+                    id: 2,
+                    title: 'Penerimaan Peserta Didik Baru (PPDB) Tahun Ajaran 2027/2028 Resmi Dibuka',
+                    category: 'PPDB',
+                    date: '2026-12-28',
+                    status: 'Published',
+                    excerpt: 'Calon peserta didik kini dapat mendaftar secara daring melalui menu PPDB Online.',
+                    content: 'Pendaftaran dilakukan sepenuhnya secara online. Pastikan menyiapkan dokumen scan KK, Akta Kelahiran, Rapor, dan Pas Foto terbaru.',
+                    image: 'https://placehold.co/800x420/0f172a/38bdf8?text=PPDB+Online+2027'
+                }
+            ],
+            announcements: [
+                { id: 1, title: 'Jadwal Pembagian Rapor Semester Ganjil 2026/2027', date: '2026-12-22', content: 'Pembagian rapor dilaksanakan hari Sabtu pukul 08.00 WIB di ruang kelas masing-masing.' },
+                { id: 2, title: 'Libur Semester Ganjil & Masuk Semester Genap', date: '2026-12-26', content: 'Libur semester berlangsung 21 Desember 2026 hingga 3 Januari 2027. Kegiatan belajar aktif kembali 4 Januari 2027.' }
+            ],
+            teachers: [
+                { id: 1, nip: '197804122005011002', name: 'Budi Santoso, S.Pd., M.Si.', subject: 'Matematika', status: 'PNS' },
+                { id: 2, nip: '198506212010012008', name: 'Siti Rahmawati, S.Pd.', subject: 'Bahasa Indonesia', status: 'PNS' },
+                { id: 3, nip: '199103152019031004', name: 'Rizky Pratama, S.Kom.', subject: 'Informatika', status: 'PPPK' }
+            ],
+            students: [
+                { id: 1, nisn: '0081234561', name: 'Andi Wijaya', className: 'X-A', gender: 'L', status: 'Aktif' },
+                { id: 2, nisn: '0081234562', name: 'Nadia Putri', className: 'XI-IPA-1', gender: 'P', status: 'Aktif' },
+                { id: 3, nisn: '0071234563', name: 'Fajar Ramadhan', className: 'XII-IPS-2', gender: 'L', status: 'Aktif' }
+            ],
+            classes: [
+                { id: 1, name: 'X-A', level: 'X', homeroom: 'Budi Santoso, S.Pd., M.Si.', count: 34 },
+                { id: 2, name: 'XI-IPA-1', level: 'XI', homeroom: 'Siti Rahmawati, S.Pd.', count: 32 },
+                { id: 3, name: 'XII-IPS-2', level: 'XII', homeroom: 'Rizky Pratama, S.Kom.', count: 30 }
+            ],
+            achievements: [
+                { id: 1, title: 'Juara 1 OSN Fisika Nasional', level: 'Nasional', year: '2026', winner: 'Andi Wijaya' },
+                { id: 2, title: 'Juara 2 Lomba Karya Tulis Ilmiah', level: 'Provinsi', year: '2026', winner: 'Nadia Putri' }
+            ],
+            extracurriculars: [
+                { id: 1, name: 'Pramuka', coach: 'Budi Santoso', schedule: 'Jumat, 15.00 WIB' },
+                { id: 2, name: 'KIR & Robotik', coach: 'Rizky Pratama', schedule: 'Sabtu, 09.00 WIB' },
+                { id: 3, name: 'PMR', coach: 'Siti Rahmawati', schedule: 'Rabu, 15.30 WIB' }
+            ],
+            galleries: [
+                { id: 1, title: 'Upacara Bendera Senin', type: 'Foto', url: 'https://placehold.co/600x400/1d4ed8/ffffff?text=Upacara+Sekolah' },
+                { id: 2, title: 'Praktikum Lab Komputer', type: 'Foto', url: 'https://placehold.co/600x400/0f172a/38bdf8?text=Lab+Komputer' }
+            ],
+            documents: [
+                { id: 1, title: 'Kalender Pendidikan 2026/2027', category: 'Akademik', downloads: 124 },
+                { id: 2, title: 'Panduan & Syarat PPDB Online', category: 'PPDB', downloads: 342 }
+            ],
+            ppdb: {
+                year: '2027/2028',
+                isOpen: true,
+                quota: 288,
+                applicants: [
+                    {
+                        id: 1,
+                        regNo: 'PPDB-2027-0001',
+                        pin: '482910',
+                        name: 'Dina Amelia',
+                        nisn: '0099887766',
+                        gender: 'P',
+                        originSchool: 'SMPN 1 Garut',
+                        track: 'Zonasi',
+                        phone: '081234567890',
+                        status: 'Terverifikasi',
+                        date: '2026-12-29'
+                    },
+                    {
+                        id: 2,
+                        regNo: 'PPDB-2027-0002',
+                        pin: '739104',
+                        name: 'Reza Mahendra',
+                        nisn: '0099887755',
+                        gender: 'L',
+                        originSchool: 'MTsN 1 Garut',
+                        track: 'Prestasi',
+                        phone: '081298765432',
+                        status: 'Lulus seleksi',
+                        date: '2026-12-30'
+                    }
+                ]
+            },
+            auditLogs: [
+                { id: 1, time: '2026-12-31 09:00', user: 'Super Admin', action: 'Inisialisasi sistem School Portal CMS v1.0 Fix' }
+            ]
+        };
     }
 
-    function renderAnnouncements(items) {
-      document.getElementById('announcementList').innerHTML = items.map(a => `
-        <div class="col-md-6">
-          <div class="card-soft p-3 border-start border-4 border-warning h-100">
-            <div class="fw-bold small">${escapeHtml(a.title)}</div>
-            <div class="text-muted small my-1">${escapeHtml(a.content || '')}</div>
-            <small class="text-secondary"><i class="bi bi-calendar me-1"></i>${escapeHtml((a.publish_date || '').slice(0,10))}</small>
-          </div>
-        </div>`).join('');
-    }
-
-    const isConfigured = Boolean(
-      SUPABASE_URL &&
-      !SUPABASE_URL.includes('YOUR_PROJECT_ID') &&
-      SUPABASE_URL.startsWith('https://') &&
-      SUPABASE_ANON_KEY &&
-      !SUPABASE_ANON_KEY.includes('YOUR_SUPABASE_ANON_KEY')
-    );
-    const supabase = isConfigured ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
-    const statusBadge = document.getElementById('dbStatusBadge');
-
-    async function loadPortalData() {
-      renderMenus();
-      if (!supabase) {
-        statusBadge.className = 'badge bg-warning text-dark';
-        statusBadge.textContent = 'Belum Terhubung (Klik Koneksi Supabase)';
-        renderNews(FALLBACK_NEWS);
-        renderAnnouncements(FALLBACK_ANNOUNCEMENTS);
-        return;
-      }
-
-      try {
-        const [{ data: schools }, { data: news }, { data: anns }] = await Promise.all([
-          supabase.from('schools').select('*').limit(1),
-          supabase.from('news').select('*').eq('status', 'Published').order('published_at', { ascending: false }).limit(6),
-          supabase.from('announcements').select('*').eq('is_active', true).order('publish_date', { ascending: false }).limit(4)
-        ]);
-
-        statusBadge.className = 'badge bg-success';
-        statusBadge.textContent = 'Terhubung ke Supabase';
-
-        if (schools && schools.length > 0) {
-          const s = schools[0];
-          document.getElementById('schoolName').textContent = s.name;
-          document.getElementById('heroTitle').textContent = s.name;
-          document.getElementById('footerName').textContent = s.name;
-          document.getElementById('schoolLogo').textContent = (s.name || 'S').charAt(0).toUpperCase();
-          document.getElementById('schoolTagline').textContent = s.tagline || '';
-          document.getElementById('heroSubtitle').textContent = s.tagline || '';
-          document.getElementById('heroBadge').textContent = `${s.level} • Akreditasi ${s.accreditation || '-'}`;
-          document.getElementById('topNpsn').textContent = s.npsn || '-';
-          document.getElementById('topAcc').textContent = s.accreditation || '-';
-          document.getElementById('topEmail').innerHTML = `<i class="bi bi-envelope me-1"></i>${escapeHtml(s.email || '-')}`;
-          document.getElementById('topPhone').innerHTML = `<i class="bi bi-telephone me-1"></i>${escapeHtml(s.phone || '-')}`;
+    function loadData() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) {
+                const seed = getDefaultData();
+                saveData(seed);
+                return seed;
+            }
+            return JSON.parse(raw);
+        } catch (e) {
+            return getDefaultData();
         }
-
-        renderNews(news && news.length ? news : FALLBACK_NEWS);
-        renderAnnouncements(anns && anns.length ? anns : FALLBACK_ANNOUNCEMENTS);
-      } catch (err) {
-        statusBadge.className = 'badge bg-danger';
-        statusBadge.textContent = 'Koneksi Gagal (Fallback)';
-        renderNews(FALLBACK_NEWS);
-        renderAnnouncements(FALLBACK_ANNOUNCEMENTS);
-      }
     }
 
-    // Submit PPDB ke Supabase
-    document.getElementById('ppdbForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const alertBox = document.getElementById('ppdbAlert');
-      const regNo = `PPDB-2027-${String(Math.floor(1000 + Math.random() * 9000))}`;
-      const pin = String(Math.floor(100000 + Math.random() * 900000));
+    function saveData(data) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
 
-      const payload = {
-        reg_no: regNo,
-        pin_hash: pin, // Catatan: untuk produksi, hash PIN via Edge Function / RPC
-        full_name: document.getElementById('ppdbName').value.trim(),
-        nisn: document.getElementById('ppdbNisn').value.trim(),
-        gender: document.getElementById('ppdbGender').value,
-        track: document.getElementById('ppdbTrack').value,
-        school_origin: document.getElementById('ppdbOrigin').value.trim(),
-        phone: document.getElementById('ppdbPhone').value.trim(),
-        status: 'Menunggu verifikasi'
-      };
+    function addLog(action) {
+        const data = loadData();
+        data.auditLogs.unshift({
+            id: Date.now(),
+            time: new Date().toLocaleString('id-ID'),
+            user: currentUser ? `${currentUser.name} (${currentUser.role})` : 'Guest',
+            action
+        });
+        data.auditLogs = data.auditLogs.slice(0, 100);
+        saveData(data);
+    }
 
-      if (!supabase) {
-        alertBox.innerHTML = `<div class="alert alert-warning small">Isi <code>js/config.js</code> terlebih dahulu. Simulasi No. Daftar: <strong>${regNo}</strong> | PIN: <strong>${pin}</strong></div>`;
-        return;
-      }
+    function esc(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
 
-      const { error } = await supabase.from('ppdb_applicants').insert([payload]);
-      if (error) {
-        alertBox.innerHTML = `<div class="alert alert-danger small">Gagal menyimpan: ${escapeHtml(error.message)}</div>`;
-      } else {
-        alertBox.innerHTML = `<div class="alert alert-success small">Pendaftaran berhasil! Simpan No. Pendaftaran: <strong>${regNo}</strong> dan PIN: <strong>${pin}</strong></div>`;
-        e.target.reset();
-      }
-    });
+    function applyTheme(identity) {
+        document.documentElement.style.setProperty('--sp-primary', identity.themePrimary || '#1d4ed8');
+        document.documentElement.style.setProperty('--sp-accent', identity.themeAccent || '#38bdf8');
+    }
 
-    // Login Supabase Auth
-    document.getElementById('loginForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const alertBox = document.getElementById('loginAlert');
-      if (!supabase) {
-        alertBox.innerHTML = `<div class="alert alert-warning small">Konfigurasi <code>js/config.js</code> belum diisi.</div>`;
-        return;
-      }
-      const { error } = await supabase.auth.signInWithPassword({
-        email: document.getElementById('loginEmail').value.trim(),
-        password: document.getElementById('loginPassword').value
-      });
-      if (error) {
-        alertBox.innerHTML = `<div class="alert alert-danger small">${escapeHtml(error.message)}</div>`;
-      } else {
-        alertBox.innerHTML = `<div class="alert alert-success small">Login berhasil! Sesi Supabase Auth aktif.</div>`;
-      }
-    });
+    function showToast(msg, type = 'success') {
+        const container = document.getElementById('toastContainer');
+        const id = 'toast_' + Date.now();
+        const bg = type === 'success' ? 'bg-success' : type === 'danger' ? 'bg-danger' : 'bg-primary';
+        container.insertAdjacentHTML('beforeend', `
+            <div id="${id}" class="toast align-items-center text-white ${bg} border-0 show mb-2 rounded-3 shadow" role="alert">
+                <div class="d-flex">
+                    <div class="toast-body">${esc(msg)}</div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" onclick="document.getElementById('${id}').remove()"></button>
+                </div>
+            </div>
+        `);
+        setTimeout(() => {
+            const el = document.getElementById(id);
+            if (el) el.remove();
+        }, 3500);
+    }
 
-    loadPortalData();
-  </script>
+    function openModal(title, bodyHtml) {
+        document.getElementById('appModalTitle').textContent = title;
+        document.getElementById('appModalBody').innerHTML = bodyHtml;
+        const el = document.getElementById('appModal');
+        if (el && window.bootstrap) {
+            bootstrap.Modal.getOrCreateInstance(el).show();
+        }
+    }
+
+    function closeModal() {
+        const el = document.getElementById('appModal');
+        if (el && window.bootstrap) {
+            const modal = bootstrap.Modal.getInstance(el);
+            if (modal) modal.hide();
+        }
+    }
+
+    function renderAdminBackup() {
+        return `
+            <div class="sp-card p-4">
+                <h5 class="fw-bold mb-3">Backup & Restore Data (localStorage)</h5>
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                    <button class="btn btn-primary" onclick="exportBackupJson()"><i class="bi bi-download me-1"></i> Export Backup JSON</button>
+                    <label class="btn btn-outline-primary mb-0">
+                        <i class="bi bi-upload me-1"></i> Import Backup JSON
+                        <input type="file" accept=".json" hidden onchange="importBackupJson(event)">
+                    </label>
+                    <button class="btn btn-outline-danger" onclick="resetDemoData()"><i class="bi bi-arrow-counterclockwise me-1"></i> Reset Data Demo</button>
+                </div>
+                <p class="small text-muted mb-0">Seluruh data sekolah tersimpan di browser (<code>localStorage</code>).</p>
+            </div>
+        `;
+    }
+
+    function exportBackupJson() {
+        const data = loadData();
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'school-portal-backup.json';
+        a.click();
+        showToast('Backup JSON berhasil diunduh.');
+    }
+
+    function importBackupJson(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            try {
+                const parsed = JSON.parse(e.target.result);
+                saveData(parsed);
+                addLog('Import Backup JSON');
+                showToast('Data berhasil dipulihkan!');
+                renderApp();
+            } catch (err) {
+                showToast('File JSON tidak valid.', 'danger');
+            }
+        };
+        reader.readAsText(file);
+    }
+
+    function resetDemoData() {
+        localStorage.removeItem(STORAGE_KEY);
+        showToast('Data demo berhasil direset.', 'primary');
+        renderApp();
+    }
+
+    // Navigate Public
+    function goPublic(page = 'beranda') {
+        currentView = 'public';
+        currentPage = page;
+        const drawerEl = document.getElementById('mobileMenuDrawer');
+        if (drawerEl && window.bootstrap) {
+            const drawer = bootstrap.Offcanvas.getInstance(drawerEl);
+            if (drawer) drawer.hide();
+        }
+        renderApp();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goAdmin(tab = 'dashboard') {
+        if (!currentUser) {
+            openLoginModal();
+            return;
+        }
+        currentView = 'admin';
+        currentAdminTab = tab;
+        renderApp();
+    }
+
+    function openLoginModal() {
+        openModal('Login Administrator', `
+            <form onsubmit="handleLogin(event)">
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Username</label>
+                    <input type="text" id="loginUser" class="form-control" value="admin" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Password</label>
+                    <input type="password" id="loginPass" class="form-control" value="admin123" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Simulasi Role RBAC</label>
+                    <select id="loginRole" class="form-select">
+                        ${ROLES.map(r => `<option value="${esc(r)}">${esc(r)}</option>`).join('')}
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 fw-semibold">Masuk ke Dashboard</button>
+            </form>
+        `);
+    }
+
+    function handleLogin(e) {
+        e.preventDefault();
+        const user = document.getElementById('loginUser').value.trim();
+        const pass = document.getElementById('loginPass').value;
+        const role = document.getElementById('loginRole').value;
+        if (user === 'admin' && pass === 'admin123') {
+            currentUser = { name: 'Administrator', email: 'admin@sekolah.sch.id', role };
+            closeModal();
+            addLog(`Login sebagai ${role}`);
+            showToast(`Berhasil login sebagai ${role}`);
+            currentView = 'admin';
+            currentAdminTab = 'dashboard';
+            renderApp();
+        } else {
+            showToast('Username atau password salah! (Default: admin / admin123)', 'danger');
+        }
+    }
+
+    function logoutAdmin() {
+        addLog('Logout');
+        currentUser = null;
+        currentView = 'public';
+        renderApp();
+        showToast('Anda telah keluar.');
+    }
+
+    function destroyCharts() {
+        Object.keys(chartInstances).forEach(k => {
+            if (chartInstances[k] && typeof chartInstances[k].destroy === 'function') {
+                chartInstances[k].destroy();
+            }
+        });
+        chartInstances = {};
+    }
+
+    function renderPublic(data) {
+        const id = data.identity;
+        return `
+            <div class="sp-topbar py-1">
+                <div class="container d-flex flex-wrap justify-content-between align-items-center">
+                    <div>
+                        <span class="me-3"><i class="bi bi-building me-1"></i>NPSN: ${esc(id.npsn)}</span>
+                        <span class="me-3"><i class="bi bi-patch-check me-1"></i>Akreditasi: ${esc(id.accreditation)}</span>
+                    </div>
+                    <div>
+                        <a href="javascript:void(0)" onclick="openLoginModal()"><i class="bi bi-shield-lock me-1"></i>${currentUser ? 'Dashboard Admin' : 'Login Admin'}</a>
+                    </div>
+                </div>
+            </div>
+            <header class="sp-header-main py-3">
+                <div class="container d-flex justify-content-between align-items-center gap-3">
+                    <div class="d-flex align-items-center gap-3" style="cursor:pointer" onclick="goPublic('beranda')">
+                        <div class="sp-logo-badge">${esc((id.name || 'S').charAt(0))}</div>
+                        <div>
+                            <h5 class="fw-bold mb-0">${esc(id.name)}</h5>
+                            <small class="text-muted">${esc(id.level)} • ${esc(id.address)}</small>
+                        </div>
+                    </div>
+                    <div class="d-none d-lg-flex align-items-center gap-2">
+                        <button class="btn btn-warning fw-semibold" onclick="goPublic('ppdb')"><i class="bi bi-person-plus me-1"></i>PPDB Online</button>
+                        <button class="btn btn-primary fw-semibold" onclick="${currentUser ? "goAdmin('dashboard')" : "openLoginModal()"}"><i class="bi bi-box-arrow-in-right me-1"></i>${currentUser ? 'Dashboard' : 'Login'}</button>
+                    </div>
+                    <button class="btn btn-outline-primary d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenuDrawer">
+                        <i class="bi bi-list fs-5"></i>
+                    </button>
+                </div>
+            </header>
+            <nav class="sp-navbar-row d-none d-lg-block">
+                <div class="container">
+                    <div class="sp-nav-desktop">
+                        ${data.menus.slice(0, 8).map(m => `<a class="nav-link ${currentPage === m.slug ? 'active' : ''}" href="javascript:void(0)" onclick="goPublic('${esc(m.slug)}')">${esc(m.title)}</a>`).join('')}
+                        ${data.menus.length > 8 ? `
+                        <div class="dropdown">
+                            <a class="nav-link dropdown-toggle" href="javascript:void(0)" data-bs-toggle="dropdown">Lainnya</a>
+                            <ul class="dropdown-menu dropdown-menu-end shadow border-0 rounded-3">
+                                ${data.menus.slice(8).map(m => `<li><a class="dropdown-item" href="javascript:void(0)" onclick="goPublic('${esc(m.slug)}')">${esc(m.title)}</a></li>`).join('')}
+                            </ul>
+                        </div>` : ''}
+                    </div>
+                </div>
+            </nav>
+            <main class="container py-4">
+                <section class="sp-hero p-4 p-md-5 mb-4">
+                    <span class="badge bg-info text-dark mb-2">${esc(id.level)} • Akreditasi ${esc(id.accreditation)}</span>
+                    <h1 class="display-6 fw-bold mb-3">${esc(id.name)}</h1>
+                    <p class="lead opacity-75 mb-4" style="max-width:720px">${esc(id.greeting)}</p>
+                    <button class="btn btn-light text-primary fw-bold me-2" onclick="goPublic('ppdb')">Daftar PPDB Online</button>
+                    <button class="btn btn-outline-light fw-semibold" onclick="openLoginModal()">Login Admin</button>
+                </section>
+                <div class="row g-3 mb-4">
+                    <div class="col-6 col-md-3"><div class="sp-card p-3 text-center"><h3 class="fw-bold text-primary mb-0">${data.students.length}</h3><small class="text-muted">Siswa</small></div></div>
+                    <div class="col-6 col-md-3"><div class="sp-card p-3 text-center"><h3 class="fw-bold text-success mb-0">${data.teachers.length}</h3><small class="text-muted">Guru</small></div></div>
+                    <div class="col-6 col-md-3"><div class="sp-card p-3 text-center"><h3 class="fw-bold text-warning mb-0">${data.classes.length}</h3><small class="text-muted">Rombel</small></div></div>
+                    <div class="col-6 col-md-3"><div class="sp-card p-3 text-center"><h3 class="fw-bold text-info mb-0">${data.achievements.length}</h3><small class="text-muted">Prestasi</small></div></div>
+                </div>
+                <div class="sp-card p-4">
+                    <h5 class="fw-bold mb-3">Statistik Siswa per Kelas</h5>
+                    <canvas id="publicStudentChart" height="90"></canvas>
+                </div>
+            </main>
+            <footer class="bg-dark text-white-50 py-3 mt-5 text-center small">
+                &copy; ${new Date().getFullYear()} ${esc(id.name)} — School Portal CMS v1.0 Fix
+            </footer>
+        `;
+    }
+
+    function renderAdmin(data) {
+        return `
+            <div class="sp-admin-wrapper">
+                <aside class="sp-sidebar p-3">
+                    <div class="d-flex align-items-center gap-2 mb-4 pb-3 border-bottom border-secondary">
+                        <div class="sp-logo-badge" style="width:38px;height:38px;font-size:1rem">S</div>
+                        <div>
+                            <div class="fw-bold text-white small">${esc(data.identity.name)}</div>
+                            <div class="text-info" style="font-size:0.72rem">${esc(currentUser ? currentUser.role : '')}</div>
+                        </div>
+                    </div>
+                    <div class="nav flex-column">
+                        <a class="nav-link ${currentAdminTab === 'dashboard' ? 'active' : ''}" onclick="goAdmin('dashboard')"><i class="bi bi-speedometer2"></i>Dashboard</a>
+                        <a class="nav-link ${currentAdminTab === 'backup' ? 'active' : ''}" onclick="goAdmin('backup')"><i class="bi bi-database"></i>Backup & Restore</a>
+                        <a class="nav-link ${currentAdminTab === 'logs' ? 'active' : ''}" onclick="goAdmin('logs')"><i class="bi bi-journal-text"></i>Log Aktivitas</a>
+                        <hr class="border-secondary my-2">
+                        <a class="nav-link text-info" onclick="goPublic('beranda')"><i class="bi bi-globe"></i>Lihat Website</a>
+                        <a class="nav-link text-danger" onclick="logoutAdmin()"><i class="bi bi-box-arrow-left"></i>Logout</a>
+                    </div>
+                </aside>
+                <div class="sp-admin-content p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h4 class="fw-bold mb-0">${currentAdminTab === 'backup' ? 'Backup & Restore' : currentAdminTab === 'logs' ? 'Log Aktivitas' : 'Dashboard Admin'}</h4>
+                        <span class="badge bg-primary">${esc(currentUser ? currentUser.name : '')} (${esc(currentUser ? currentUser.role : '')})</span>
+                    </div>
+                    ${currentAdminTab === 'backup' ? renderAdminBackup() : currentAdminTab === 'logs' ? renderAdminLogs(data) : `
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="sp-card p-4">
+                                    <h6 class="fw-bold mb-3">Ringkasan PPDB per Jalur</h6>
+                                    <canvas id="adminPpdbChart" height="140"></canvas>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="sp-card p-4">
+                                    <h6 class="fw-bold mb-2">Total Pendaftar PPDB</h6>
+                                    <h2 class="fw-bold text-primary">${data.ppdb.applicants.length}</h2>
+                                    <p class="small text-muted mb-0">Tahun Ajaran ${esc(data.ppdb.year)} • Kuota ${esc(data.ppdb.quota)}</p>
+                                </div>
+                            </div>
+                        </div>
+                    `}
+                </div>
+            </div>
+        `;
+    }
+
+    function renderAdminLogs(data) {
+        return `
+            <div class="sp-card p-3">
+                <div class="table-responsive">
+                    <table class="table table-sm mb-0">
+                        <thead class="table-light"><tr><th>Waktu</th><th>Pengguna</th><th>Aktivitas</th></tr></thead>
+                        <tbody>
+                            ${data.auditLogs.map(l => `
+                                <tr><td class="small text-muted">${esc(l.time)}</td><td class="small fw-semibold">${esc(l.user)}</td><td class="small">${esc(l.action)}</td></tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        `;
+    }
+
+    function initCharts(data) {
+        destroyCharts();
+        if (typeof Chart === 'undefined') return;
+        try {
+            const studentCtx = document.getElementById('publicStudentChart');
+            if (studentCtx) {
+                chartInstances.student = new Chart(studentCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: data.classes.map(c => c.name),
+                        datasets: [{
+                            label: 'Jumlah Siswa',
+                            data: data.classes.map(c => c.count),
+                            backgroundColor: data.identity.themePrimary || '#1d4ed8',
+                            borderRadius: 6
+                        }]
+                    },
+                    options: { responsive: true, plugins: { legend: { display: false } } }
+                });
+            }
+            const ppdbCtx = document.getElementById('adminPpdbChart');
+            if (ppdbCtx) {
+                const trackCounts = {};
+                (data.ppdb.applicants || []).forEach(a => {
+                    const t = a.track || 'Lainnya';
+                    trackCounts[t] = (trackCounts[t] || 0) + 1;
+                });
+                chartInstances.ppdb = new Chart(ppdbCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: Object.keys(trackCounts),
+                        datasets: [{
+                            data: Object.values(trackCounts),
+                            backgroundColor: ['#1d4ed8', '#38bdf8', '#10b981', '#f59e0b', '#ef4444']
+                        }]
+                    },
+                    options: { responsive: true }
+                });
+            }
+        } catch (err) {
+            console.warn('Gagal memuat grafik:', err);
+        }
+    }
+
+    function renderMobileMenu(data) {
+        const body = document.getElementById('mobileMenuBody');
+        if (!body) return;
+        body.innerHTML = `
+            <div class="d-grid gap-1 mb-3">
+                ${data.menus.map(m => `
+                    <button type="button" class="btn text-start ${currentPage === m.slug ? 'btn-primary text-white' : 'btn-light'}" onclick="goPublic('${esc(m.slug)}')">
+                        ${esc(m.title)}
+                    </button>
+                `).join('')}
+            </div>
+            <hr>
+            <div class="d-grid gap-2">
+                <button type="button" class="btn btn-warning fw-semibold" onclick="goPublic('ppdb')"><i class="bi bi-person-plus me-1"></i>PPDB Online</button>
+                <button type="button" class="btn btn-primary fw-semibold" onclick="${currentUser ? "goAdmin('dashboard')" : "openLoginModal()"}"><i class="bi bi-box-arrow-in-right me-1"></i>${currentUser ? 'Dashboard Admin' : 'Login Admin'}</button>
+            </div>
+        `;
+    }
+
+    function renderApp() {
+        const data = loadData();
+        applyTheme(data.identity);
+        const root = document.getElementById('appRoot');
+        root.innerHTML = currentView === 'admin' ? renderAdmin(data) : renderPublic(data);
+        renderMobileMenu(data);
+        setTimeout(() => initCharts(data), 50);
+    }
+
+    window.addEventListener('DOMContentLoaded', renderApp);
+    </script>
 </body>
 </html>
