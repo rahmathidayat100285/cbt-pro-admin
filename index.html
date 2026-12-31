@@ -104,6 +104,7 @@
       </div>
       <div class="d-flex align-items-center gap-3">
         <span id="dbStatusBadge" class="badge bg-secondary">Menghubungkan Supabase...</span>
+        <a href="#" data-bs-toggle="modal" data-bs-target="#configModal"><i class="bi bi-gear me-1"></i>Koneksi Supabase</a>
         <a href="#" data-bs-toggle="modal" data-bs-target="#loginModal"><i class="bi bi-shield-lock me-1"></i>Login Admin</a>
       </div>
     </div>
@@ -261,6 +262,35 @@
     </div>
   </div>
 
+  <!-- Modal Pengaturan Koneksi Supabase (Bisa langsung diisi tanpa edit kode) -->
+  <div class="modal fade" id="configModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow rounded-4">
+        <div class="modal-header bg-dark text-white rounded-top-4">
+          <h5 class="modal-title fw-bold"><i class="bi bi-database-gear me-2"></i>Koneksi Supabase</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          <p class="small text-muted">Ambil dari Dashboard Supabase → <strong>Project Settings → API</strong>. Disimpan di browser Anda (atau isi langsung di <code>js/config.js</code> untuk produksi).</p>
+          <form id="configForm">
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">SUPABASE_URL</label>
+              <input type="url" id="cfgUrl" class="form-control" placeholder="https://xxxxxxxx.supabase.co" required />
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">SUPABASE_ANON_KEY</label>
+              <textarea id="cfgKey" class="form-control" rows="3" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..." required></textarea>
+            </div>
+            <div class="d-flex gap-2">
+              <button type="submit" class="btn btn-primary fw-semibold flex-grow-1 rounded-pill">Simpan & Hubungkan</button>
+              <button type="button" id="btnResetCfg" class="btn btn-outline-danger rounded-pill">Reset</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Bootstrap 5 JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
@@ -268,11 +298,11 @@
   <script type="module">
     import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
-    // Muat konfigurasi dari ./js/config.js secara aman (mendukung preview non-hierarkis & GitHub Pages)
-    let SUPABASE_URL = 'https://YOUR_PROJECT_ID.supabase.co';
-    let SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+    // Prioritas konfigurasi: 1) localStorage (via modal UI), 2) ./js/config.js, 3) placeholder
+    let SUPABASE_URL = localStorage.getItem('spc_supabase_url') || 'https://YOUR_PROJECT_ID.supabase.co';
+    let SUPABASE_ANON_KEY = localStorage.getItem('spc_supabase_anon_key') || 'YOUR_SUPABASE_ANON_KEY';
     try {
-      if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+      if (!localStorage.getItem('spc_supabase_url') && (window.location.protocol === 'http:' || window.location.protocol === 'https:')) {
         const cfg = await import('./js/config.js');
         SUPABASE_URL = cfg.SUPABASE_URL || SUPABASE_URL;
         SUPABASE_ANON_KEY = cfg.SUPABASE_ANON_KEY || SUPABASE_ANON_KEY;
@@ -280,6 +310,25 @@
     } catch (e) {
       // Abaikan jika js/config.js tidak ditemukan; gunakan mode fallback demo
     }
+
+    // Isi nilai awal pada modal koneksi
+    const cfgUrlInput = document.getElementById('cfgUrl');
+    const cfgKeyInput = document.getElementById('cfgKey');
+    if (SUPABASE_URL && !SUPABASE_URL.includes('YOUR_PROJECT_ID')) cfgUrlInput.value = SUPABASE_URL;
+    if (SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.includes('YOUR_SUPABASE_ANON_KEY')) cfgKeyInput.value = SUPABASE_ANON_KEY;
+
+    document.getElementById('configForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      localStorage.setItem('spc_supabase_url', cfgUrlInput.value.trim());
+      localStorage.setItem('spc_supabase_anon_key', cfgKeyInput.value.trim());
+      window.location.reload();
+    });
+
+    document.getElementById('btnResetCfg').addEventListener('click', () => {
+      localStorage.removeItem('spc_supabase_url');
+      localStorage.removeItem('spc_supabase_anon_key');
+      window.location.reload();
+    });
 
     const MENUS = [
       { label: 'Beranda', href: '#beranda' },
@@ -341,8 +390,8 @@
         </div>`).join('');
     }
 
-    const isConfigured = SUPABASE_URL && !SUPABASE_URL.includes('YOUR_PROJECT_ID');
-    const supabase = isConfigured ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+    const isConfigured = SUPABASE_URL && !SUPABASE_URL.includes('https://mtqlqbtixgzmqgxrjosz.supabase.co');
+    const supabase = isConfigured ? createClient(sb_publishable_4Oy-Q-oX8a461cRGmvUkng_Z0NPOCUX) : null;
     const statusBadge = document.getElementById('dbStatusBadge');
 
     async function loadPortalData() {
