@@ -384,21 +384,21 @@
         <div class="col-md-6">
           <div class="card-soft p-3 border-start border-4 border-warning h-100">
             <div class="fw-bold small">${escapeHtml(a.title)}</div>
-            <div class="text-secondary small my-1">${escapeHtml(a.content || '')}</div>
-            <small class="text-muted">${escapeHtml(a.publish_date || '')}</small>
-          </div>
-        </div>`).join('');
-    }
-
-    const isConfigured = SUPABASE_URL && !SUPABASE_URL.includes('https://mtqlqbtixgzmqgxrjosz.supabase.co');
-    const supabase = isConfigured ? createClient(sb_publishable_4Oy-Q-oX8a461cRGmvUkng_Z0NPOCUX) : null;
+    const isConfigured = Boolean(
+      SUPABASE_URL &&
+      !SUPABASE_URL.includes('YOUR_PROJECT_ID') &&
+      SUPABASE_URL.startsWith('https://') &&
+      SUPABASE_ANON_KEY &&
+      !SUPABASE_ANON_KEY.includes('YOUR_SUPABASE_ANON_KEY')
+    );
+    const supabase = isConfigured ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
     const statusBadge = document.getElementById('dbStatusBadge');
 
     async function loadPortalData() {
       renderMenus();
       if (!supabase) {
         statusBadge.className = 'badge bg-warning text-dark';
-        statusBadge.textContent = 'Mode Fallback (Isi js/config.js)';
+        statusBadge.textContent = 'Belum Terhubung (Klik Koneksi Supabase)';
         renderNews(FALLBACK_NEWS);
         renderAnnouncements(FALLBACK_ANNOUNCEMENTS);
         return;
